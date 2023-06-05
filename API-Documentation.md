@@ -20,7 +20,7 @@
 **Result:**
 ```json
 {
-    "balance": int,
+    "balance": float,
     "url":sring,
     "username": string
     }
