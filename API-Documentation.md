@@ -9,7 +9,7 @@
 <br><br>
 
 ****
-#### All below instances must proceed the API frontend. If parameters are missing, responseCode of 404 is returned. If parameters are invalid or the server had an error, responseCode of 500 will be returned.
+*All below instances must proceed the API frontend. If parameters are missing, responseCode of 404 is returned. If parameters are invalid or the server had an error, responseCode of 500 will be returned.*
 <br>
 
 `/balance/{user}` - Get the current BlockCoin balance of a user
