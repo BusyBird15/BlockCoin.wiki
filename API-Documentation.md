@@ -2,7 +2,7 @@
 
 ## Quick info
 
- - The API frontend is located at https://blockcoin-server.s4il.repl.co. The frontend will soon contain a quick reference as well.
+ - The API frontend is located at https://blockcoin-server.s4il.repl.co.
  - The API is offline if the Blockcoin server is offline, both are running from the same server.
  - "Getting a Blockcoin account" is as simple as running the Blockcoin project while logged into Scratch.
 - You need a BlockCoin password to access your BlockCoins from outside Scratch. This way we do not need to store you Scratch account password. Currently this cannot be done in the Scratch project. Instead, please DM BusyBird15#4961 on Discord or post a comment on my Scratch profile to begin setting up your BlockCoin password. As with any password, please do not share it with anyone. Contact us if you need to reset or delete your password.
@@ -12,7 +12,7 @@
 *All below instances must proceed the API frontend. If parameters are missing, responseCode of 404 is returned. If parameters are invalid or the server had an error, responseCode of 500 will be returned.*
 <br>
 
-`/balance/{user}` - Get the current BlockCoin balance of a user
+### `/balance/{user}` - Get the current BlockCoin balance of a user
 
 **Inputs:** 
 - `user`: the username of the user to get the balance of.
@@ -31,7 +31,7 @@
 
 <br><br><br>
 
-`/ping` - Ping the server to see if it is alive
+### `/ping` - Ping the server to see if it is alive
 
 **Inputs:** 
 none
@@ -46,7 +46,7 @@ none
 
 <br><br><br>
 
-`/friends/{user}/{password}` - Get the friends of the user (BETA)
+### `/friends/{user}/{password}` - Get the friends of the user (BETA)
 
 **Inputs:** 
 - `user`: the username of the user to get the friend list of.
@@ -64,7 +64,7 @@ none
 
 <br><br><br>
 
-`/transaction/{password}/{from}/{to}/{amount}` - Perform a BlockCoin transaction
+### `/transaction/{password}/{from}/{to}/{amount}` - Perform a BlockCoin transaction
 
 **Inputs:** 
 - `password`: The BlockCoin password of the user  `from`.
@@ -88,7 +88,7 @@ none
 
 <br><br><br>
 
-`/login/{code}/{password}/{user}` - Verify the correct password/username combination.
+### `/login/{code}/{password}/{user}` - Verify the correct password/username combination.
 NOTE: This is only used if you wish to create a third-party BlockCoin app or resource.
 
 **Inputs:** 
@@ -109,6 +109,7 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 - `success`: The success code: `0` for correct password/username combination; `1` if the user's password is null; `2` User has not set up a password; or `3` if the password is incorrect.
 <br><br>
 ****
-**Contact:** for help or third-party resource requests, DM BusyBird15#4961 on Discord or post a comment on BusyBird15's or S4IL's Scratch profile.<br>
+**Contact:**<br> 
+For help or third-party resource requests, DM BusyBird15#4961 on Discord or post a comment on BusyBird15's or S4IL's Scratch profile.<br>
 Official BlockCoin Discord server: https://discord.gg/xHFW9dejD5<br>
 Official website: https://blockcoinweb.weebly.com
