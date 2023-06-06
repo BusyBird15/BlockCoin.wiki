@@ -110,3 +110,5 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 <br><br>
 ****
 **Contact:** for help or third-party resource requests, DM BusyBird15#4961 on Discord or post a comment on BusyBird15's or S4IL's Scratch profile.
+Official BlockCoin Discord server: https://discord.gg/xHFW9dejD5
+Official website: https://blockcoinweb.weebly.com
