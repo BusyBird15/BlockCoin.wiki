@@ -109,6 +109,6 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 - `success`: The success code: `0` for correct password/username combination; `1` if the user's password is null; `2` User has not set up a password; or `3` if the password is incorrect.
 <br><br>
 ****
-**Contact:** for help or third-party resource requests, DM BusyBird15#4961 on Discord or post a comment on BusyBird15's or S4IL's Scratch profile.
-Official BlockCoin Discord server: https://discord.gg/xHFW9dejD5
+**Contact:** for help or third-party resource requests, DM BusyBird15#4961 on Discord or post a comment on BusyBird15's or S4IL's Scratch profile.<br>
+Official BlockCoin Discord server: https://discord.gg/xHFW9dejD5<br>
 Official website: https://blockcoinweb.weebly.com
