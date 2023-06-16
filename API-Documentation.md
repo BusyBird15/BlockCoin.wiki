@@ -114,14 +114,14 @@ NOTE: For security, this is an indirect transaction. When the api is called, the
 
 <br><br><br>
 
-### `/retrieve/{password}/{user}/{code}` - Perform a BlockCoin transaction code [Non-functional]
+### `/retrieve/{password}/{user}/{code}` - Perform a BlockCoin transaction code [BETA]
 
 **Inputs:** 
 - `password`: The BlockCoin password of the user `user`.
 - `user`: The username of the user who is receiving the BlockCoin.
 - `code`: The transaction code.
 
-**Result:**
+**Successful Result:**
 ```json
 {
     "amount": float,
@@ -132,8 +132,18 @@ NOTE: For security, this is an indirect transaction. When the api is called, the
 ```
 - `amount`: The amount of BlockCoins given to user `toUser` and deducted from `fromUser`
 - `fromUser`: The username of the user that performed the transaction.
-- `success`: `true` If the transaction completed, `false` otherwise. If `success` is `false`, - an additional parameter `reason` will contain a string of the error message.
+- `success`: `true` if the transaction completed, `false` otherwise. If `false`, see the error response for info.
 - `toUser`: The user that received `amount` of BlockCoins.
+
+**Invalid Result:**
+```json
+{
+    "success": bool,
+    "reason": string
+    }
+```
+- `success`: `true` if the transaction completed, `false` otherwise. If `true`, see the successful response for info.
+- `reason`: The reason for the failed transaction.
 
 <br><br><br>
 
