@@ -1,5 +1,3 @@
-# Blockcoin API Reference v1.0
-
 ## Quick info
 
  - The API frontend is located at https://blockcoin-server.s4il.repl.co.
@@ -64,13 +62,64 @@ none
 
 <br><br><br>
 
-### `/transaction/{password}/{from}/{to}/{amount}` - Perform a BlockCoin transaction
+### `/transaction/{password}/{from}/{to}/{amount}` - Perform a BlockCoin transaction [LEGACY]
+NOTE: This still works, though it is not the preferred way to perform a transaction.
 
 **Inputs:** 
 - `password`: The BlockCoin password of the user  `from`.
 - `from`: The username of the user from whom the transaction is occurring.
 - `to`: The user to whom the BlockCoins are being given.
 - `amount`: The amount of BlockCoins to give user `to`.
+
+**Result:**
+```json
+{
+    "amount": float,
+    "fromUser": string,
+    "success": bool,
+    "toUser": string
+    }
+```
+- `amount`: The amount of BlockCoins given to user `toUser` and deducted from `fromUser`
+- `fromUser`: The username of the user that performed the transaction.
+- `success`: `true` If the transaction completed, `false` otherwise. If `success` is `false`, - an additional parameter `reason` will contain a string of the error message.
+- `toUser`: The user that received `amount` of BlockCoins.
+
+<br><br><br>
+
+### `/codetransaction/{password}/{from}/{to}/{amount}` - Create a BlockCoin transaction [BETA]
+NOTE: For security, this is an indirect transaction. When the api is called, the **only** thing that occurs is a random code with information is generated. The info is stored in the server, and when one uses the `retrieve` call, with a code, only then does the transaction occur. This way you can create a QR code for the `transaction_code` and have a program scan it to run the transaction.
+
+**Inputs:** 
+- `password`: The BlockCoin password of the user  `from`.
+- `from`: The username of the user from whom the transaction is occurring.
+- `to`: The user to whom the BlockCoins are being given.
+- `amount`: The amount of BlockCoins to give user `to`.
+
+**Result:**
+```json
+{
+    "amount": float,
+    "fromUser": string,
+    "success": bool,
+    "toUser": string,
+    "transaction_code": int
+    }
+```
+- `amount`: The amount of BlockCoins given to user `toUser` and deducted from `fromUser`
+- `fromUser`: The username of the user that performed the transaction.
+- `success`: `true` If the transaction completed, `false` otherwise. If `success` is `false`, - an additional parameter `reason` will contain a string of the error message.
+- `toUser`: The user that received `amount` of BlockCoins.
+- `transaction_code`: The identification of the transaction.
+
+<br><br><br>
+
+### `/retrieve/{password}/{user}/{code}` - Perform a BlockCoin transaction code [Non-functional]
+
+**Inputs:** 
+- `password`: The BlockCoin password of the user `user`.
+- `user`: The username of the user who is receiving the BlockCoin.
+- `code`: The transaction code.
 
 **Result:**
 ```json
