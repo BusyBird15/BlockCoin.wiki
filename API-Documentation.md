@@ -44,7 +44,7 @@ none
 
 <br><br><br>
 
-### `/friends/{user}/{password}` - Get the friends of the user (BETA)
+### `/friends/{user}/{password}` - Get the friends of the user
 
 **Inputs:** 
 - `user`: the username of the user to get the friend list of.
@@ -87,7 +87,7 @@ NOTE: This still works, though it is not the preferred way to perform a transact
 
 <br><br><br>
 
-### `/codetransaction/{password}/{from}/{to}/{amount}` - Create a BlockCoin transaction [BETA]
+### `/codetransaction/{password}/{from}/{to}/{amount}` - Create a BlockCoin transaction
 NOTE: For security, this is an indirect transaction. When the api is called, the **only** thing that occurs is a random code with information is generated. The info is stored in the server, and when one uses the `retrieve` call, with a code, only then does the transaction occur. This way you can create a QR code for the `transaction_code` and have a program scan it to run the transaction.
 
 **Inputs:** 
@@ -114,7 +114,7 @@ NOTE: For security, this is an indirect transaction. When the api is called, the
 
 <br><br><br>
 
-### `/retrieve/{password}/{user}/{code}` - Perform a BlockCoin transaction code [BETA]
+### `/retrieve/{password}/{user}/{code}` - Perform a BlockCoin transaction from a code
 
 **Inputs:** 
 - `password`: The BlockCoin password of the user `user`.
