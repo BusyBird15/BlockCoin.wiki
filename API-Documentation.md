@@ -165,6 +165,25 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 - `success`: `true` if the password/combination is correct or `false` otherwise.
 - `reason`: A brief message stating the reason for the `code`
 - `success`: The success code: `0` for correct password/username combination; `1` if the user's password is null; `2` User has not set up a password; or `3` if the password is incorrect.
+<br><br><br>
+
+### `/update-aboutme/{user}/{password}/{newContent}` - Change the aboutme of the user (experimental)
+
+**Inputs:** 
+- `user`: the username of the user to get the friend list of.
+- `password`: The BlockCoin password of the `user`.
+- `newContent`: The new text for the about me.
+
+**Result:**
+```json
+{
+    "success": bool,
+    "reason": int
+    }
+```
+- `success`: `true` if the text change was successful, otherwise `false`.
+- `reason`: The reason for `success`. `1` for user not found, `2` for incorrect password, `3` for containing profanity, and `0` for success.
+
 <br><br>
 ****
 **Contact:**<br> 
