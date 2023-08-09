@@ -1,6 +1,6 @@
 ## Quick info
 
- - The API frontend is located at https://blockcoin-server.s4il.repl.co.
+ - The v2 (latest) API frontend is located at https://api.blockcoin.repl.co.
  - The API is offline if the Blockcoin server is offline, both are running from the same server.
  - "Getting a Blockcoin account" is done by creating an account via our BlockCoin app.
 <br><br>
@@ -187,6 +187,6 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 <br><br>
 ****
 **Contact:**<br> 
-For help or third-party resource requests, DM BusyBird15#4961 on Discord.<br>
+For help or third-party resource requests, DM busybird15 or S4IL on Discord.<br>
 Official BlockCoin Discord server: https://discord.gg/xHFW9dejD5<br>
 Official website: https://blockcoinweb.weebly.com
