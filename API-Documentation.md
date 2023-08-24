@@ -167,6 +167,37 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 - `success`: The success code: `0` for correct password/username combination; `1` if the user's password is null; `2` User has not set up a password; or `3` if the password is incorrect.
 <br><br><br>
 
+### `/profile/{user}` - Return the profile details for the user
+NOTE: This is in BETA, as most of the parameters cannot be set yet.
+
+**Inputs:** 
+- `user`: The BlockCoin user to return profile details for.
+
+**Result:**
+```json
+{
+    "aboutme": string,
+    "badges": array,
+    "balance": float,
+    "bannerColor": string,
+    "followers": array,
+    "joinedOn": string,
+    "pfp": string,
+    "username": string
+    }
+```
+- `aboutme`: The text field for the user.
+- `badges`: A list of strings, each string will be an ID of the badge.
+- `balance`: The amount of BlockCoins the user has.
+- `bannerColor`: A string ("blue", "red", "orange", etc.) of the banner color that the user chose.
+- `followers`: A list of strings where each string is a username of the user's friends.
+- `joinedOn`: A human-readable date of the account creation.
+- `pfp`: The ID of the profile pic. This may change to a URL of an image later.
+- `username`: The username of the user.
+
+<br><br><br>
+
+
 ### `/update-aboutme/{user}/{password}/{newContent}` - Change the aboutme of the user (experimental)
 
 **Inputs:** 
