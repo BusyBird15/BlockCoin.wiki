@@ -180,6 +180,7 @@ NOTE: This is in BETA, as most of the parameters cannot be set yet.
     "badges": array,
     "balance": float,
     "bannerColor": string,
+    "exists": bool,
     "followers": array,
     "joinedOn": string,
     "pfp": string,
@@ -190,6 +191,7 @@ NOTE: This is in BETA, as most of the parameters cannot be set yet.
 - `badges`: A list of strings, each string will be an ID of the badge.
 - `balance`: The amount of BlockCoins the user has.
 - `bannerColor`: A string ("blue", "red", "orange", etc.) of the banner color that the user chose.
+- `exists`: `true` if this user is a registered account, `false` otherwise.
 - `followers`: A list of strings where each string is a username of the user's friends.
 - `joinedOn`: A human-readable date of the account creation.
 - `pfp`: The ID of the profile pic. This may change to a URL of an image later.
@@ -198,7 +200,8 @@ NOTE: This is in BETA, as most of the parameters cannot be set yet.
 <br><br><br>
 
 
-### `/update-aboutme/{user}/{password}/{newContent}` - Change the aboutme of the user (experimental)
+### `/update-aboutme/{user}/{password}/{newContent}` - Change the aboutme of the user (REMOVED)
+NOTE: This call has been removed and no longer works. Please see the `update-profile` call.
 
 **Inputs:** 
 - `user`: the username of the user to get the friend list of.
@@ -214,6 +217,26 @@ NOTE: This is in BETA, as most of the parameters cannot be set yet.
 ```
 - `success`: `true` if the text change was successful, otherwise `false`.
 - `reason`: The reason for `success`. `1` for user not found, `2` for incorrect password, `3` for containing profanity, and `0` for success.
+
+<br><br><br>
+
+### `/update-profile/{user}/{password}/{newContent}` - Change the profile info of the user (BETA)
+NOTE: This call has replaced the `update-aboutme` call.
+
+**Inputs:** 
+- `user`: the username of the user to get the friend list of.
+- `password`: The BlockCoin password of the `user`.
+- `newContent`: The new text for the about me.
+
+**Result:**
+```json
+{
+    "success": bool,
+    "reason": int
+    }
+```
+- `success`: `true` if the update was successful, otherwise `false`.
+- `reason`: The reason for `success`. `1` for user not found, `2` for incorrect password, `3` for aboutme containing profanity, `4` for aboutme length too long (max 250 characters, and be sure it contains no ":", "/", or "\".), `5` for banner color name too long, and `0` for success.
 
 <br><br>
 ****
