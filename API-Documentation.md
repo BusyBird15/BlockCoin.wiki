@@ -194,24 +194,21 @@ NOTE: This is in BETA, as some parameters are never updated.
 - `exists`: `true` if this user is a registered account, `false` otherwise.
 - `followers`: A list of strings where each string is a username of the user's friends.
 - `joinedOn`: A human-readable date of the account creation.
-- `pfp`: The ID of the profile pic. This may change to a URL of an image later.
+- `pfp`: The *full* URL of the profile pic.
 - `username`: The username of the user.
 
 <br><br><br>
 
-
-### `/update-aboutme/{user}/{password}/{newContent}` - Change the aboutme of the user (REMOVED)
-NOTE: This call has been removed and no longer works. Please see the `update-profile` call.
-
-<br><br><br>
-
-### `/update-profile/{user}/{password}/{newContent}` - Change the profile info of the user (BETA)
-NOTE: This call has replaced the `update-aboutme` call.
+### `/update-profile/{user}/{password}/{aboutme}/{bannerColor}/{pfpimg}` - Change the profile info of the user (BETA)
+NOTE: This call has replaced the `update-aboutme` call.<br>
+**IMPORTANT:** The `pfpimg` must be a URL *excluding* the `http://` or `https://` preceding it (you may split text at "//"); AND you must replace all instances of "/" in the string with a hash (#). Example: from `https://myurl/image/1234` to `myurl#image#1234`. If this is not done, error 404 will be returned or you may mess up the user's account.
 
 **Inputs:** 
-- `user`: the username of the user to get the friend list of.
+- `user`: the username of the user.
 - `password`: The BlockCoin password of the `user`.
-- `newContent`: The new text for the about me.
+- `aboutme`: The new aboutme for the user.
+- `bannerColor`: The new banner color for the user. This can be text up to 8 characters.
+- `pfpimg`: The new URL to the PFP image, formatted as mentioned above.
 
 **Result:**
 ```json
@@ -221,7 +218,7 @@ NOTE: This call has replaced the `update-aboutme` call.
     }
 ```
 - `success`: `true` if the update was successful, otherwise `false`.
-- `reason`: The reason for `success`. `1` for user not found, `2` for incorrect password, `3` for aboutme containing profanity, `4` for aboutme length too long (max 250 characters, and be sure it contains no ":", "/", or "\".), `5` for banner color name too long, and `0` for success.
+- `reason`: The reason for `success`. `1` for user not found, `2` for incorrect password, `3` for aboutme containing profanity, `4` for aboutme length too long (max 250 characters, and be sure it contains no ":", "/", or "\".), `5` for banner color name too long, `6` for pfp image URL too long, and `0` for success.
 
 <br><br>
 ****
