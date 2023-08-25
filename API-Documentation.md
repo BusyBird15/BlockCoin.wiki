@@ -168,7 +168,7 @@ NOTE: This is only used if you wish to create a third-party BlockCoin app or res
 <br><br><br>
 
 ### `/profile/{user}` - Return the profile details for the user
-NOTE: This is in BETA, as most of the parameters cannot be set yet.
+NOTE: This is in BETA, as some parameters are never updated.
 
 **Inputs:** 
 - `user`: The BlockCoin user to return profile details for.
@@ -202,21 +202,6 @@ NOTE: This is in BETA, as most of the parameters cannot be set yet.
 
 ### `/update-aboutme/{user}/{password}/{newContent}` - Change the aboutme of the user (REMOVED)
 NOTE: This call has been removed and no longer works. Please see the `update-profile` call.
-
-**Inputs:** 
-- `user`: the username of the user to get the friend list of.
-- `password`: The BlockCoin password of the `user`.
-- `newContent`: The new text for the about me.
-
-**Result:**
-```json
-{
-    "success": bool,
-    "reason": int
-    }
-```
-- `success`: `true` if the text change was successful, otherwise `false`.
-- `reason`: The reason for `success`. `1` for user not found, `2` for incorrect password, `3` for containing profanity, and `0` for success.
 
 <br><br><br>
 
