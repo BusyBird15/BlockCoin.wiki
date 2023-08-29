@@ -146,11 +146,10 @@ NOTE: For security, this is an indirect transaction. When the api is called, the
 
 <br><br><br>
 
-### `/login/{code}/{password}/{user}` - Verify the correct password/username combination.
-NOTE: This is only used if you wish to create a third-party BlockCoin app or resource.
+### `/login/{password}/{user}` - Verify the correct password/username combination.
+NOTE: This is generally used if you wish to create a third-party BlockCoin app or resource.
 
 **Inputs:** 
-- `code`: A BlockCoin API access code. Contact us to get one.
 - `password`: The password of the `user`.
 - `user`: The user attempting to login.
 
