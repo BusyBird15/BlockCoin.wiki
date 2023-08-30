@@ -158,12 +158,14 @@ NOTE: This is generally used if you wish to create a third-party BlockCoin app o
 {
     "success": bool,
     "reason": string,
-    "code": int
+    "code": int,
+    "user": string
     }
 ```
 - `success`: `true` if the password/combination is correct or `false` otherwise.
-- `reason`: A brief message stating the reason for the `code`
+- `reason`: A brief message stating the reason for the `code`.
 - `success`: The success code: `0` for correct password/username combination; `1` if the user's password is null; `2` User has not set up a password; or `3` if the password is incorrect.
+- `user`: The username of the user that attempted login.
 <br><br><br>
 
 ### `/profile/{user}` - Return the profile details for the user
