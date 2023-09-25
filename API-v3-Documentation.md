@@ -6,6 +6,25 @@
 <br><br>
 
 ## Account and User-related endpoints
+### `/user/createsession&usr={user}&pass={password}&agenttype={agent}` - Create a login session.
+
+**Inputs:** 
+- `user`: the username of the user to login.
+- `password`: the password of the user.
+- `agent`: a unique short indicator of the agent. This should be `4` for a website, `5` for an app, or `6` for other. **Do not submit this parameter as any number less than `4` or greater than `6`.**
+
+**Result (200):**
+```json
+{
+    "balance": float,
+    "username": string
+    }
+```
+- `balance`: the BlockCoin balance of the user.
+- `username`: the username of the balance that was requested.
+
+<br><br><br>
+
 ### `/getbalance&usr={user}` - Get the current BlockCoin balance of a user
 
 **Inputs:** 
@@ -39,23 +58,6 @@ none
 
 <br><br><br>
 
-### `/friends/{user}/{password}` - Get the friends of the user
-
-**Inputs:** 
-- `user`: the username of the user to get the friend list of.
-- `password`: The BlockCoin password of the `user`.
-
-**Result:**
-```json
-{
-    "friends": list,
-    "username": string
-    }
-```
-- `friends`: A list where each element is a username of the friends of the `username`.
-- `username`: The username of the user that belongs to the friend list.
-
-<br><br><br>
 
 ### `/transaction/{password}/{from}/{to}/{amount}` - Perform a BlockCoin transaction [LEGACY]
 NOTE: This still works, though it is not the preferred way to perform a transaction.
